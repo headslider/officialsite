@@ -138,12 +138,20 @@ section{padding:var(--space-section) 0}
    ============================================================ */
 .hero{padding:calc(72px + clamp(3.5rem,8vw,6.5rem)) 0 clamp(3.5rem,7vw,5.5rem);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;max-width:820px;max-height:820px;background:radial-gradient(closest-side,rgba(95,211,223,.10),transparent);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2.5rem,6vw,5rem);align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2.5rem,6vw,5rem);align-items:center;position:relative}
 .nw{white-space:nowrap}
-.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.3;font-weight:700;letter-spacing:.01em}
+.hero h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.3;font-weight:700;letter-spacing:.01em}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero-lead{margin-top:1.5rem;max-width:34em;color:var(--text-2);font-size:clamp(.98rem,1.4vw,1.08rem)}
 .hero-actions{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.hero-topics{display:grid;gap:.75rem;align-self:center}
+.hero-topics-title{font-size:.8rem;color:var(--text-3);margin-bottom:.25rem}
+.hero-topics a{display:grid;gap:.2rem;padding:1.1rem 3rem 1.1rem 1.25rem;border-radius:var(--radius);border:1px solid var(--line);background:rgba(22,34,40,.6);text-decoration:none;position:relative;transition:border-color .2s,background-color .2s}
+.hero-topics a::after{content:"→";position:absolute;right:1.25rem;top:50%;transform:translateY(-50%);color:var(--accent);transition:transform .2s}
+.hero-topics a:hover{border-color:var(--accent);background:var(--surface)}
+.hero-topics a:hover::after{transform:translate(3px,-50%)}
+.hero-topics b{font-size:.98rem}
+.hero-topics span{font-size:.8rem;color:var(--text-2);line-height:1.6}
 .hero-sub-links{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.9rem}
 
 /* ヒーローの図：画像を使わずHTMLで描く工程図 */
@@ -158,6 +166,13 @@ section{padding:var(--space-section) 0}
 .flow-step small{display:block;color:var(--text-3);font-size:.75rem}
 .flow-step .state{font-family:var(--font-en);font-size:.68rem;font-weight:600;letter-spacing:.06em;padding:.3rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .flow-step .state--human{background:rgba(238,242,243,.08);color:var(--text)}
+.service .flow{grid-column:1/-1;margin-top:.5rem}
+.service .flow-card{box-shadow:none;background:var(--bg)}
+.service .flow-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.service .flow-step{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:start;gap:.4rem .6rem;padding:1rem}
+.service .flow-step::before{text-align:left}
+.service .flow-step .state{justify-self:end}
+.service .flow-step p{grid-column:1/-1}
 .flow-note{margin-top:1rem;font-size:.75rem;color:var(--text-3);line-height:1.6}
 
 /* 信頼の根拠 */
@@ -310,6 +325,15 @@ section{padding:var(--space-section) 0}
 .tl h4{font-size:.98rem;line-height:1.55;margin:.15rem 0 .3rem}
 .tl p{font-size:.85rem;color:var(--text-2);line-height:1.75}
 
+/* ご依頼の流れ */
+.order{padding-bottom:0}
+.order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:ord;border-top:1px solid var(--line-strong)}
+.order-steps li{position:relative;padding:1.75rem 1.5rem 0 0;display:flex;flex-direction:column}
+.order-steps li::before{counter-increment:ord;content:counter(ord);position:absolute;top:-17px;left:0;width:32px;height:32px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--accent);color:var(--accent);font-family:var(--font-en);font-weight:600;font-size:.85rem;display:grid;place-items:center}
+.order-steps b{font-size:1.1rem;margin-top:.5rem}
+.order-steps p{font-size:.88rem;color:var(--text-2);margin:.5rem 0 1rem;line-height:1.75}
+.order-steps span{margin-top:auto;align-self:flex-start;font-size:.72rem;padding:.35rem .65rem;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+
 /* ============================================================
    Contact
    ============================================================ */
@@ -352,7 +376,9 @@ section{padding:var(--space-section) 0}
   .hero-grid{grid-template-columns:1fr}
   .flow{max-width:560px}
   .service{grid-template-columns:1fr}
+  .service .flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,1fr)}
+  .order-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
   .works-grid{grid-template-columns:repeat(2,1fr)}
   .career-grid{grid-template-columns:1fr}
 }
@@ -371,7 +397,13 @@ section{padding:var(--space-section) 0}
 @media (max-width:600px){
   .brand span{display:none}
   .service-meta{grid-template-columns:1fr}
+  .service .flow-steps{grid-template-columns:1fr}
+  .service .flow-card{padding:1rem}
   .steps,.works-grid{grid-template-columns:1fr}
+  .order-steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line-strong);row-gap:1.5rem;margin-left:16px}
+  .order-steps li{padding:0 0 0 1.75rem}
+  .order-steps li::before{top:0;left:-17px}
+  .order-steps b{margin-top:.1rem}
   .form-grid{grid-template-columns:1fr}
   .scenarios{gap:.4rem}
   .scenario{padding:.7rem .4rem}
@@ -440,17 +472,12 @@ section{padding:var(--space-section) 0}
       </div>
     </div>
 
-    <div class="flow" aria-label="AIを使った開発で当社が整える工程の例">
-      <div class="flow-card">
-        <div class="flow-title"><span>Development Flow</span><b>Spec → Check → Approve</b></div>
-        <ol class="flow-steps">
-          <li class="flow-step"><p>仕様と受入基準を決める<small>AIに渡す前に、何を作るかを文章で固定</small></p><span class="state state--human">人</span></li>
-          <li class="flow-step"><p>AIが実装・修正する<small>タスクを小さく分け、変更範囲を限定</small></p><span class="state">AI</span></li>
-          <li class="flow-step"><p>検査で仕様とのずれを見つける<small>テスト・CI・チェックリストで機械的に確認</small></p><span class="state">AI＋CI</span></li>
-          <li class="flow-step"><p>レビューと承認<small>本番反映や外部送信は必ず人が判断</small></p><span class="state state--human">人</span></li>
-        </ol>
-        <p class="flow-note">ずれや再作業の記録を残し、次の仕様とチェック項目に反映します。</p>
-      </div>
+    <nav class="hero-topics" aria-label="ご相談の多いテーマ">
+      <p class="hero-topics-title">ご相談の多いテーマ</p>
+      <a href="#services"><b>AI駆動開発の品質・プロセス改善</b><span>AIで実装を始めたチームの、仕様のずれ・手戻り・検査漏れを減らす</span></a>
+      <a href="#php"><b>PHPサイトの更新・セキュリティ対応</b><span>PHP 8.2は2026年12月31日でサポート終了</span></a>
+      <a href="#works"><b>Webサイトの制作・改修</b><span>大手企業のサイトを含む200件以上の制作実績</span></a>
+    </nav>
     </div>
   </div>
 </section>
@@ -496,6 +523,18 @@ section{padding:var(--space-section) 0}
           <div class="full"><h4>対象</h4><ul><li>Web・ゲーム・受託開発会社、事業会社の開発部門のPM／責任者</li></ul></div>
           <div><h4>成果物の例</h4><ul><li>現状の開発フロー評価</li><li>仕様・受入基準のテンプレート</li><li>レビュー・承認のチェックリスト</li><li>CIで検査する項目の分類</li></ul></div>
           <div class="is-out"><h4>対象外</h4><ul class="is-out"><li>AIモデル自体の開発</li><li>体制や品質基準の確認前の成果保証</li></ul></div>
+        </div>
+        <div class="flow" aria-label="AIを使った開発で当社が整える工程">
+          <div class="flow-card">
+            <div class="flow-title"><span>当社が整える開発の流れ</span><b>Spec → AI → Check → Approve</b></div>
+            <ol class="flow-steps">
+              <li class="flow-step"><span class="state state--human">人</span><p>仕様と受入基準を決める<small>AIに渡す前に、何を作るかを文章で固定</small></p></li>
+              <li class="flow-step"><span class="state">AI</span><p>AIが実装・修正する<small>タスクを小さく分け、変更範囲を限定</small></p></li>
+              <li class="flow-step"><span class="state">AI＋CI</span><p>検査で仕様とのずれを見つける<small>テスト・CI・チェックリストで機械的に確認</small></p></li>
+              <li class="flow-step"><span class="state state--human">人</span><p>レビューと承認<small>本番反映や外部送信は必ず人が判断</small></p></li>
+            </ol>
+            <p class="flow-note">ずれや再作業の記録を残し、次の仕様とチェック項目に反映します。AIに任せきりにせず、判断の要所を人が持つことで品質を保ちます。</p>
+          </div>
         </div>
       </article>
 
@@ -790,6 +829,23 @@ section{padding:var(--space-section) 0}
       <div class="tl"><p class="period">2004.09 — 2004.12</p><div><p class="client">ニフティ株式会社</p><h4>『いきなりブログ』CD 起動用アプリケーション</h4><p>ニフティに常駐しコンテンツ制作を担当。店頭で10万枚を販売。チーム8名／ディレクター</p></div></div>
       <div class="tl"><p class="period">2003.10 —</p><div><p class="client">NTTドコモ</p><h4>SHIBUYA SMILE CLOCK キャンペーンサイト</h4><p>渋谷駅前のクリスマスキャンペーン。写真・メッセージの投稿1,000件を達成。チーム3名／ディレクター</p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- ===================== ORDER FLOW ===================== -->
+<section class="order" aria-labelledby="order-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How to Order</p>
+      <h2 id="order-title">ご依頼の流れ</h2>
+      <p>ご相談から納品後の保守まで、各段階で内容と費用を確認しながら進めます。</p>
+    </div>
+    <ol class="order-steps reveal">
+      <li><b>ご相談</b><p>フォームかお電話でご連絡ください。30分のオンライン相談は無料です。</p><span>無料</span></li>
+      <li><b>お見積り</b><p>対象範囲・成果物・期間・費用をまとめてご提示します。ご納得いただいてから契約します。</p><span>契約前に確定</span></li>
+      <li><b>開発・試作</b><p>小さな単位で進め、途中経過を共有します。仕様の変更は都度確認します。</p><span>進捗を共有</span></li>
+      <li><b>納品・保守</b><p>検収後に納品し、運用手順をお渡しします。必要に応じて保守・改善も継続します。</p><span>継続も可能</span></li>
+    </ol>
   </div>
 </section>
 
