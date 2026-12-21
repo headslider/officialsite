@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー｜Real Emotion Factory</title>
+<meta name="description" content="有限会社アール・イー・エフの個人情報の取り扱いについて。">
+<link rel="canonical" href="https://www.realemotionfactory.com/privacy.html">
+<meta name="theme-color" content="#0d1316">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1316;--line:rgba(205,226,234,.12);--text:#eef2f3;--text-2:#b4c2c8;--text-3:#8597a0;--accent:#5fd3df;--gutter:clamp(1.25rem,4vw,3rem);--font-jp:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;--font-en:"Inter","Noto Sans JP",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-jp);line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+header,footer{border-bottom:1px solid var(--line)}
+footer{border-bottom:0;border-top:1px solid var(--line);margin-top:5rem}
+.wrap{max-width:780px;margin:0 auto;padding:0 var(--gutter)}
+header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--text-2);font-family:var(--font-en);font-size:.8rem;font-weight:600;letter-spacing:.12em}
+.brand img{height:36px;width:auto}
+main{padding:4rem 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-family:var(--font-en);font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.eyebrow::before{content:"";width:24px;height:1px;background:currentColor}
+h1{font-size:clamp(1.65rem,3.2vw,2.2rem);line-height:1.45;margin-bottom:1.5rem}
+h2{font-size:1.1rem;margin:2.5rem 0 .75rem;padding-top:2rem;border-top:1px solid var(--line)}
+p,li{color:var(--text-2);font-size:.95rem}
+ul{padding-left:1.25rem;margin-top:.5rem}
+.meta{margin-top:3rem;font-size:.85rem;color:var(--text-3)}
+.copyright{font-family:var(--font-en);font-size:.75rem;color:var(--text-3)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="assets/image_02_49aef03729.png" alt="" width="31" height="36">REAL EMOTION FACTORY</a><a href="./#contact">お問い合わせ</a></div></header>
+<main class="wrap">
+  <p class="eyebrow">Privacy Policy</p>
+  <h1>プライバシーポリシー</h1>
+  <p>有限会社アール・イー・エフ（以下「当社」）は、お問い合わせ等でお預かりする個人情報を、以下のとおり取り扱います。</p>
+
+  <h2>1. 取得する情報</h2>
+  <p>お問い合わせフォーム、メール、お電話でいただく、お名前、会社名、メールアドレス、電話番号、ご相談内容。</p>
+
+  <h2>2. 利用目的</h2>
+  <ul>
+    <li>お問い合わせへの回答と、ご相談への対応のため</li>
+    <li>お見積り、ご提案、ご契約に関する連絡のため</li>
+  </ul>
+
+  <h2>3. 第三者への提供</h2>
+  <p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。</p>
+
+  <h2>4. 業務の委託</h2>
+  <p>サーバーの運用、メールの配信など、上記の目的に必要な範囲で業務を外部に委託することがあります。その場合は委託先を適切に監督します。</p>
+
+  <h2>5. 安全管理</h2>
+  <p>個人情報への不正なアクセス、漏えい、紛失を防ぐため、必要な安全管理措置を講じます。</p>
+
+  <h2>6. 開示・訂正・削除のご請求</h2>
+  <p>ご本人から、保有する個人情報の開示、訂正、利用停止、削除などのご請求があった場合は、ご本人であることを確認のうえ対応します。下記の窓口までご連絡ください。</p>
+
+  <h2>7. お問い合わせ窓口</h2>
+  <p>有限会社アール・イー・エフ<br>〒150-0001 東京都渋谷区神宮前6丁目23番4号 桑野ビル2階<br>電話：03-6850-0247<br>メール：<span id="email-info"></span></p>
+
+  <p class="meta">制定日：2026年●月●日</p>
+</main>
+<footer><div class="wrap"><a href="./">トップへ戻る</a><p class="copyright">© 2000–2026 REF CO.,LTD.</p></div></footer>
+<script>
+(() => { const e = ['contact', 'r-flash.com'].join('@'); const s = document.getElementById('email-info'); if (s) { const a = document.createElement('a'); a.href = 'mailto:' + e; a.textContent = e; s.appendChild(a); } })();
+</script>
+</body>
+</html>
