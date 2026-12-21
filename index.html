@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Real Emotion Factory｜AI駆動開発の品質・プロセス改善／Web制作 | 東京・渋谷</title>
-<meta name="description" content="AIを使う開発・制作チームの仕様、検査、承認の仕組みづくりを支援します。Web制作200件以上とPMの経験を活かし、既存の現場から小さく検証します。有限会社アール・イー・エフ（東京・渋谷）。">
+<meta name="description" content="AIを使う開発・制作チームの仕様、検査、承認の仕組みづくりと、サポートが終わるPHPで動くサイトのバージョンアップ・セキュリティ対応を支援します。Web制作200件以上とPMの経験を活かし、既存の現場から小さく検証します。有限会社アール・イー・エフ（東京・渋谷）。">
 <link rel="canonical" href="https://www.realemotionfactory.com/">
 <meta name="theme-color" content="#0d1316">
 
@@ -170,6 +170,22 @@ section{padding:var(--space-section) 0}
 .proof-num span{font-family:var(--font-jp);font-size:.9rem;margin-left:.15rem}
 .proof-label{font-size:.78rem;color:var(--text-2);line-height:1.6;margin-top:.35rem}
 
+/* PHPサポート終了のお知らせ帯 */
+.notice{border-bottom:1px solid var(--line)}
+.notice .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-top:1.25rem;padding-bottom:1.25rem}
+.notice p{font-size:.95rem;color:var(--text-2)}
+.notice strong{color:var(--text)}
+.notice .label{display:inline-block;margin-right:.75rem;padding:.25rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700}
+.eol{display:grid;gap:.5rem;margin-top:1.25rem}
+.eol-row{display:grid;grid-template-columns:4.5rem 1fr auto;gap:.75rem;align-items:center;font-size:.85rem}
+.eol-row b{font-family:var(--font-en);font-weight:600}
+.eol-bar{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.eol-bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.eol-row.is-ended b,.eol-row.is-ended span{color:var(--text-3)}
+.eol-row.is-ending i{background:#f2b45c}
+.eol-row span{color:var(--text-2);font-size:.8rem;white-space:nowrap}
+.eol-src{font-size:.75rem;color:var(--text-3);margin-top:.5rem}
+
 /* ============================================================
    Services
    ============================================================ */
@@ -331,6 +347,7 @@ section{padding:var(--space-section) 0}
 /* ============================================================
    Responsive
    ============================================================ */
+@media (max-width:1100px){.brand span{display:none}}
 @media (max-width:1024px){
   .hero-grid{grid-template-columns:1fr}
   .flow{max-width:560px}
@@ -381,6 +398,7 @@ section{padding:var(--space-section) 0}
     <nav aria-label="メインナビゲーション">
       <ul class="nav-list">
         <li><a href="#services">サービス</a></li>
+        <li><a href="#php">PHP更新</a></li>
         <li><a href="#cases">開発事例</a></li>
         <li><a href="#process">進め方</a></li>
         <li><a href="#works">制作実績</a></li>
@@ -394,6 +412,7 @@ section{padding:var(--space-section) 0}
   </div>
   <nav class="drawer" id="drawer" aria-label="モバイルナビゲーション" hidden>
     <a href="#services">サービス</a>
+    <a href="#php">PHPの更新・セキュリティ対応</a>
     <a href="#cases">開発事例</a>
     <a href="#process">進め方</a>
     <a href="#estimate">簡易工数試算</a>
@@ -448,13 +467,21 @@ section{padding:var(--space-section) 0}
   </div>
 </div>
 
+<!-- ===================== PHP NOTICE ===================== -->
+<aside class="notice" aria-label="PHPのサポート終了について">
+  <div class="container">
+    <p><span class="label">お知らせ</span><strong>PHP 8.2のセキュリティサポートは2026年12月31日で終了します。</strong>8.1以前はすでに終了しています。</p>
+    <a href="#php" class="text-link">PHPサイトの更新について →</a>
+  </div>
+</aside>
+
 <!-- ===================== SERVICES ===================== -->
 <section id="services" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow">Services</p>
       <h2 id="services-title">誰の、どの作業を、<br>どこまで支援するか。</h2>
-      <p>中心は、AIを使って開発・制作を進めるチームの品質とプロセスの改善です。Web制作と一般業務の自動化は、その経験を活かせる範囲で小さく始めます。</p>
+      <p>中心は、AIを使って開発・制作を進めるチームの品質とプロセスの改善です。サポートが終わるPHPで動くサイトの更新、Web制作、定型業務の自動化も、これまでの経験を活かせる範囲でお受けします。</p>
     </div>
 
     <div class="service-list">
@@ -472,9 +499,32 @@ section{padding:var(--space-section) 0}
         </div>
       </article>
 
+      <article class="card service reveal" id="php">
+        <div>
+          <div class="service-num">02 — 期限のある対応</div>
+          <h3>PHPサイトのバージョンアップ・セキュリティ対応</h3>
+          <p class="service-desc">サポートが終わったPHPでは、新しく見つかった脆弱性が修正されません。お問い合わせフォームや会員機能など、PHPで動いている既存サイトを調査し、新しいバージョンで動くように直してから切り替えます。</p>
+          <div class="eol" aria-label="PHPのバージョンごとのセキュリティサポート期限">
+            <div class="eol-row is-ended"><b>PHP 8.1</b><div class="eol-bar"><i style="width:0%"></i></div><span>2025年12月31日 終了</span></div>
+            <div class="eol-row is-ending"><b>PHP 8.2</b><div class="eol-bar"><i style="width:3%"></i></div><span>2026年12月31日まで</span></div>
+            <div class="eol-row"><b>PHP 8.3</b><div class="eol-bar"><i style="width:28%"></i></div><span>2027年12月31日まで</span></div>
+            <div class="eol-row"><b>PHP 8.4</b><div class="eol-bar"><i style="width:52%"></i></div><span>2028年12月31日まで</span></div>
+            <div class="eol-row"><b>PHP 8.5</b><div class="eol-bar"><i style="width:76%"></i></div><span>2029年12月31日まで</span></div>
+          </div>
+          <p class="eol-src">棒の長さは今日からの残り期間（4年を全体とした目安）。出典：<a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">PHP公式 Supported Versions</a>（2026年12月21日確認）</p>
+        </div>
+        <div class="service-meta">
+          <div class="full"><h4>対象</h4><ul><li>PHPで動く自社サイト・問い合わせフォーム・小規模なWebアプリを持つ企業</li></ul></div>
+          <div><h4>進め方と成果物</h4><ul><li>サーバーのPHPバージョンと使用中の機能の調査</li><li>新バージョンで動かない箇所の修正</li><li>問い合わせフォーム等の安全性の点検と修正</li><li>テスト環境での確認と、切り戻し手順つきの本番切り替え</li></ul></div>
+          <div><h4>事前に確認すること</h4><ul class="is-out"><li>サーバー・管理画面へのアクセス権限</li><li>CMS・プラグインの種類とサポート状況</li></ul></div>
+          <div class="full"><h4>当社での実施例</h4><ul><li>自社サイトの問い合わせフォームをPHP 8.3で動作確認し、送信頻度制限をすり抜けられる弱点の修正と、保存データの最小化を行いました。</li></ul></div>
+        </div>
+        <div class="full" style="grid-column:1/-1"><a href="#contact" class="btn btn--primary" data-topic="php">PHPの更新について相談する</a></div>
+      </article>
+
       <article class="card service reveal">
         <div>
-          <div class="service-num">02</div>
+          <div class="service-num">03</div>
           <h3>Web・制作部門のAI化</h3>
           <p class="service-desc">制作進行、素材・文章のチェック、公開前の確認が担当者に依存している制作チーム向け。1つの工程から試作し、運用手順まで整えます。Webサイト・PWAの制作と改修も引き続きお受けします。</p>
           <div class="tags"><span class="tag">Webサイト・PWA</span><span class="tag">進行管理</span><span class="tag">公開前チェック</span></div>
@@ -488,7 +538,7 @@ section{padding:var(--space-section) 0}
 
       <article class="card service reveal">
         <div>
-          <div class="service-num">03</div>
+          <div class="service-num">04</div>
           <h3>定型業務の自動化（限定試作）</h3>
           <p class="service-desc">手入力、表計算、見積・集計などの繰り返し作業を、まず1業務だけ試作します。AIを使う必要が薄ければ、ルール処理で作ることを提案します。</p>
           <div class="tags"><span class="tag">ルール処理＋AI</span><span class="tag">社内ツール</span></div>
@@ -602,6 +652,7 @@ section{padding:var(--space-section) 0}
             <option value="">選択してください</option>
             <option value="dev">開発・テスト・仕様管理</option>
             <option value="creative">Web・制作・コンテンツ管理</option>
+            <option value="php">Webサイトの保守・PHPの更新</option>
             <option value="admin">事務・資料・集計</option>
             <option value="sales">営業・問い合わせ対応</option>
             <option value="other">その他・まだ決まっていない</option>
@@ -685,7 +736,7 @@ section{padding:var(--space-section) 0}
         <tr><th scope="row">代表取締役</th><td>鳥谷部 環</td></tr>
         <tr><th scope="row">所在地</th><td>〒150-0001 東京都渋谷区神宮前6丁目23番4号 桑野ビル2階</td></tr>
         <tr><th scope="row">資本金</th><td>3,200,000円</td></tr>
-        <tr><th scope="row">事業内容</th><td>AI駆動開発の品質・プロセス改善支援／Web制作・開発／プロジェクトマネジメント</td></tr>
+        <tr><th scope="row">事業内容</th><td>AI駆動開発の品質・プロセス改善支援／Webサイトの制作・保守・セキュリティ対応／プロジェクトマネジメント</td></tr>
         <tr><th scope="row">主な取引先</th><td>株式会社アサツー・ディ・ケイ、ニフティ株式会社、凸版印刷株式会社、株式会社フォーワンファースト、株式会社クローバー・ネットワーク・コム 他</td></tr>
         <tr><th scope="row">連絡先</th><td>03-6850-0247 ／ <span id="email-info"></span></td></tr>
       </table>
@@ -800,6 +851,7 @@ section{padding:var(--space-section) 0}
     <nav aria-label="フッターナビゲーション">
       <ul class="footer-links">
         <li><a href="#services">サービス</a></li>
+        <li><a href="#php">PHP更新</a></li>
         <li><a href="#cases">開発事例</a></li>
         <li><a href="#works">制作実績</a></li>
         <li><a href="#about">会社概要</a></li>
@@ -869,6 +921,7 @@ document.documentElement.classList.add('js');
   const advice = {
     dev: '仕様と受入基準を文章で固定し、AIの変更をレビュー・テスト・承認で確認する小さな開発タスクから始めることをおすすめします。',
     creative: '制作工程を分け、生成・素材管理・進行管理のどこに手戻りが集中しているかを確認したうえで、1工程から試すことをおすすめします。',
+    php: 'まずサーバーのPHPバージョンと、問い合わせフォーム・CMS・プラグインなどPHPで動いている部分を洗い出し、新しいバージョンで動かない箇所を確認することをおすすめします。',
     admin: '頻度が高く手順が安定している入力・集計業務を1つ選び、手順とサンプルデータを整理してから、ルール処理とAIを分けて試作することをおすすめします。',
     sales: '問い合わせの分類、回答案の作成、商談への引き継ぎのうち1つから試すことをおすすめします。お客様へのメール送信や顧客データの利用には、承認と同意の管理を設けます。',
     other: '対象になりそうな業務を一覧にし、繰り返しの頻度・作業時間・例外の多さ・データの有無で優先順位を決めるところから始めることをおすすめします。'
@@ -963,7 +1016,8 @@ document.documentElement.classList.add('js');
   // 相談テーマのリンクから来た場合、本文に一行添える
   document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => {
     const box = document.getElementById('cf-message');
-    const line = a.dataset.topic === 'engage' ? '【プロジェクト参画について】' : '【AI駆動開発の進め方について】';
+    const lines = { engage: '【プロジェクト参画について】', php: '【PHPの更新・セキュリティ対応について】', dev: '【AI駆動開発の進め方について】' };
+    const line = lines[a.dataset.topic] || lines.dev;
     if (!box.value.includes(line)) box.value = line + '\n' + box.value;
   }));
 })();

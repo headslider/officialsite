@@ -17,6 +17,8 @@ const MAX_SECONDS_ON_PAGE = 7200;
 const RATE_LIMIT_COUNT = 3;
 const RATE_LIMIT_WINDOW = 3600;
 const DUPLICATE_BLOCK_WINDOW = 2592000; // 30日間、同一内容の再送信をブロック
+const LOG_MAX_BYTES = 1048576;
+const GC_PROBABILITY = 50; // 約50回に1回、期限切れの判定用ファイルを削除する
 
 function respond(string $status, string $message, int $code = 200): void {
     http_response_code($code);
@@ -39,14 +41,10 @@ function has_header_injection(string $value): bool {
 }
 
 function client_ip(): string {
-    foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR'] as $key) {
-        if (!empty($_SERVER[$key])) {
-            $raw = (string)$_SERVER[$key];
-            $ip = trim(explode(',', $raw)[0]);
-            if (filter_var($ip, FILTER_VALIDATE_IP)) return $ip;
-        }
-    }
-    return 'unknown';
+    // X-Forwarded-For 等は送信者が自由に書き換えられるため使わない（送信頻度制限の回避を防ぐ）。
+    // 本サイトはプロキシやCDNを経由しないため、REMOTE_ADDR だけを信頼する。
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : 'unknown';
 }
 
 function storage_path(string $prefix): string {
@@ -57,8 +55,13 @@ function storage_path(string $prefix): string {
 }
 
 function log_reject(string $reason): void {
+    $path = storage_path('ref_contact_reject.log');
+    // ログが肥大化しないよう、1MBを超えたら1世代だけ残して切り替える。
+    if (is_file($path) && (int)@filesize($path) > LOG_MAX_BYTES) {
+        @rename($path, $path . '.1');
+    }
     $line = date('c') . "\t" . client_ip() . "\t" . $reason . "\t" . ($_SERVER['HTTP_USER_AGENT'] ?? '-') . "\n";
-    @file_put_contents(storage_path('ref_contact_reject.log'), $line, FILE_APPEND | LOCK_EX);
+    @file_put_contents($path, $line, FILE_APPEND | LOCK_EX);
 }
 
 function reject(string $reason, string $public = '送信内容を確認してください。'): void {
@@ -132,13 +135,8 @@ function duplicate_content_check(string $name, string $company, string $email, s
 
     foreach ($hashes as $hash) {
         $path = storage_path('dup_' . $hash . '.json');
-        $data = [
-            'first_seen' => $now,
-            'last_seen' => $now,
-            'ip' => client_ip(),
-            'email_hash' => hash('sha256', strtolower(trim($email))),
-            'message_preview' => mb_substr($messageSig, 0, 120, 'UTF-8'),
-        ];
+        // 重複判定に必要な時刻だけを保存し、IPアドレスや本文は残さない。
+        $data = ['first_seen' => $now];
         @file_put_contents($path, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
     }
 }
@@ -162,7 +160,20 @@ function rate_limit_check(): void {
     @file_put_contents($path, json_encode($times), LOCK_EX);
 }
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+function collect_garbage(): void {
+    // 保存期間を過ぎた送信頻度・重複判定用ファイルを削除する。
+    if (random_int(1, GC_PROBABILITY) !== 1) return;
+    $dir = dirname(storage_path('x'));
+    $now = time();
+    foreach ((array)glob($dir . '/rate_*.json') as $file) {
+        if (is_string($file) && (int)@filemtime($file) < $now - RATE_LIMIT_WINDOW) @unlink($file);
+    }
+    foreach ((array)glob($dir . '/dup_*.json') as $file) {
+        if (is_string($file) && (int)@filemtime($file) < $now - DUPLICATE_BLOCK_WINDOW) @unlink($file);
+    }
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     respond('error', '不正なリクエストです。', 405);
 }
 
@@ -198,6 +209,7 @@ if ($elapsed < MIN_SECONDS_ON_PAGE) reject('too_fast');
 if ($elapsed > MAX_SECONDS_ON_PAGE) reject('too_old');
 if (!preg_match('/^[A-Za-z0-9+\/=]{12,80}$/', $jsToken)) reject('bad_js_token');
 
+collect_garbage();
 rate_limit_check();
 
 $name = field('name', 100);
